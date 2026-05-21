@@ -1,0 +1,51 @@
+# MediAI - Universal Disease Detection System
+# Install with: pip install -r requirements.txt
+
+# Core AI/ML
+torch>=2.0.0
+torchvision>=0.15.0
+tensorflow>=2.13.0
+scikit-learn>=1.3.0
+numpy>=1.24.0
+scipy>=1.11.0
+pandas>=2.0.0
+
+# Medical Signal Processing
+wfdb>=4.1.0           # Read PhysioNet ECG data
+neurokit2>=0.2.7      # ECG/PPG/EEG signal processing
+heartpy>=1.2.7        # Heart rate analysis
+pyEDFlib>=0.1.30      # EEG file reading
+biosppy>=2.2.0        # Biosignal processing
+
+# Audio/Voice Analysis
+librosa>=0.10.0       # Audio signal processing
+soundfile>=0.12.0     # Audio file reading
+pyaudio>=0.2.14       # Real-time microphone input
+
+# Computer Vision (retina scan)
+opencv-python>=4.8.0
+Pillow>=10.0.0
+timm>=0.9.0           # Pre-trained vision models
+
+# API Backend
+fastapi>=0.103.0
+uvicorn>=0.23.0
+python-multipart>=0.0.6
+pydantic>=2.3.0
+httpx>=0.25.0
+
+# Database
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
+redis>=5.0.0
+
+# Utilities
+matplotlib>=3.7.0
+seaborn>=0.12.0
+tqdm>=4.66.0
+joblib>=1.3.0
+requests>=2.31.0
+
+# Jupyter for development
+jupyter>=1.0.0
+ipykernel>=6.25.0

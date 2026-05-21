@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+
+  # ── MediAI API Server ──────────────────────────────────────────
+  api:
+    build: .
+    container_name: mediai_api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://mediai:mediai_secret@db:5432/mediai
+      - REDIS_URL=redis://cache:6379
+      - MODEL_DIR=/app/models/saved
+      - LOG_LEVEL=info
+    volumes:
+      - ./models/saved:/app/models/saved   # Mount trained model weights
+      - ./data:/app/data                   # Mount datasets
+      - ./logs:/app/logs                   # Mount logs
+    depends_on:
+      - db
+      - cache
+    restart: unless-stopped
+
+  # ── PostgreSQL Database ────────────────────────────────────────
+  # Stores patient scan history, results, user accounts
+  db:
+    image: postgres:15-alpine
+    container_name: mediai_db
+    environment:
+      POSTGRES_DB: mediai
+      POSTGRES_USER: mediai
+      POSTGRES_PASSWORD: mediai_secret
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./api/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+  # ── Redis Cache ────────────────────────────────────────────────
+  # Caches frequent scan results for speed
+  cache:
+    image: redis:7-alpine
+    container_name: mediai_cache
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  # ── Nginx Reverse Proxy ────────────────────────────────────────
+  # Handles HTTPS, rate limiting, and load balancing
+  nginx:
+    image: nginx:alpine
+    container_name: mediai_nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./ssl:/etc/nginx/ssl          # SSL certificates
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
