@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 
 const { width } = Dimensions.get('window');
-const API_BASE = 'http://localhost:8000';
+const API_BASE = 'https://mediai-api-wpce.onrender.com';
 
 const SEVERITY_CONFIG = {
   none:     { color: '#1D9E75', bg: '#E1F5EE', label: 'Healthy',    icon: '✓' },
@@ -92,7 +92,6 @@ export default function App() {
         const ctx = canvasRef.current.getContext('2d');
         ctx.drawImage(videoRef.current, 0, 0, 32, 24);
         const frame = ctx.getImageData(0, 0, 32, 24).data;
-
         let redTotal = 0;
         let pixels = 0;
         for (let i = 0; i < frame.length; i += 4) {
@@ -151,7 +150,6 @@ export default function App() {
 
       source.connect(processor);
       processor.connect(audioContext.destination);
-
       setStatusMsg('Speak or breathe into microphone now');
 
       const duration = 5;
